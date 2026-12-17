@@ -193,3 +193,5 @@ boton_limpiar.grid(row=12,              # fila donde se ubica
                    )
 
 ventana.mainloop() # Mantiene la ventana abierta y tomando valores
+
+# SE ME OLVIDO SEPARAR LAS RAMAS POR ESO ESCRIBO ESTO JAJA, HOLA
