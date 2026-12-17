@@ -15,12 +15,11 @@ def calcular():
         try:
             n2 = float(numero2.get()) # Intentará crear una variable tomando el valor del segundo entry y volviendolo un float
             error = True # Se le da un valor de Verdadero ya que un valor falló
-            aviso1.config(text="Invalido")                                             # si el segundo valor si se guarda bien 
+            messagebox.showwarning("Dato invalido", "El primer valor no es valido") # si el segundo valor si se guarda bien 
                                                                                        # muestra un mensaje dando el aviso de 
                                                                                        # "El primer valor no es valido"
         except ValueError: # En caso de que el segundo valor tambien devuelva un ValueError
-            aviso1.config(text="Invalido")
-            aviso2.config(text="Invalido")                                         # muestra un mensaje dando el aviso de 
+            messagebox.showwarning("Datos invalidos", "Ningun valor es valido") # muestra un mensaje dando el aviso de 
                                                                                    # "Ningun valor es valido"
             error = True # Se le da un valor de Verdadero ya que ambos valores fallaron
 
@@ -31,7 +30,7 @@ def calcular():
         n2 = int(numero2.get()) # Se comprueba nuevammente con el segundo valor en caso de que el primer valor si sea valido
 
     except ValueError: # En caso de que devuelva un ValueError
-        aviso2.config(text="Invalido")                                              # muestra un mensaje dando el aviso de 
+        messagebox.showwarning("Dato invalido", "El segundo valor no es valido") # muestra un mensaje dando el aviso de 
                                                                                     # "El segundo valor no es un numero"
         error = True # Se le da un valor de Verdadero ya que el segundo valor falló
 
@@ -49,8 +48,6 @@ def calcular():
     # En caso de que la funcion no se corte por valores invalidos y si haya creado las variables, seguimos con el proceso
 
     # Borramos lo que contenga los entry
-    aviso1.config(text="")
-    aviso2.config(text="")
     numero1.delete(0, tk.END) 
     numero2.delete(0, tk.END)
 
@@ -76,8 +73,7 @@ def limpiar():
     numero1.delete(0, tk.END) # Limpia el primer Entry
     numero2.delete(0, tk.END) # Limpia el segun Entry
     operador.delete(0, tk.END) # Limpia el combobox
-    aviso1.config(text="")
-    aviso2.config(text="") # deja la etiqueta de resultado sin texto
+    resultado.config(text="") # deja la etiqueta de resultado sin texto
 
 
 # Creamos la ventana con su configuracion
@@ -120,30 +116,6 @@ numero1.grid(row=4,                 # fila donde se ubica
              sticky="ew",           # se alarga a la derecha e izquierda
              pady=10                # separacion en Y
              )
-
-#
-aviso1 = tk.Label(ventana,
-                  bg="#696969",
-                  text=""
-                  )
-
-aviso1.grid(row=5,
-            column=1,
-            columnspan=2,
-            pady=8
-            )
-
-#
-aviso2 = tk.Label(ventana,
-                  bg="#696969",
-                  text=""
-                  )
-
-aviso2.grid(row=5,
-            column=4,
-            columnspan=2,
-            pady=8
-            )
 
 # Creamos un Entry que se usara para tomar el segundo valor
 numero2 = tk.Entry(ventana,             # ventana donde se mostrará
